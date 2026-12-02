@@ -3,7 +3,9 @@ Aplicação Flask para processamento de gabaritos de respostas.
 """
 
 import logging
+import os
 import time
+from logging.handlers import RotatingFileHandler
 
 from flask import Flask, request, jsonify
 
@@ -25,6 +27,16 @@ logging.basicConfig(
     force=True
 )
 
+# Erros também vão para <raiz do projeto>/logs/leitor-erros.log (ignorado pelo Git).
+_PASTA_LOGS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "logs"))
+os.makedirs(_PASTA_LOGS, exist_ok=True)
+_arquivo_erros = RotatingFileHandler(os.path.join(_PASTA_LOGS, "leitor-erros.log"),
+                                     maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8")
+_arquivo_erros.setLevel(logging.ERROR)
+_arquivo_erros.setFormatter(logging.Formatter(
+    "[%(asctime)s] [%(levelname)s] [%(name)s] [pid=%(process)d]: %(message)s", "%Y-%m-%d %H:%M:%S"))
+logging.getLogger().addHandler(_arquivo_erros)
+
 logger = logging.getLogger("corretor_correcao")
 
 
@@ -39,7 +51,7 @@ app = Flask(__name__)
 # CONFIGURAÇÃO DE HOST/PORTA (usada pelo __main__ e pelo log)
 # ============================================================
 
-HOST = "0.0.0.0"
+HOST = "127.0.0.1"
 PORT = 5000
 
 

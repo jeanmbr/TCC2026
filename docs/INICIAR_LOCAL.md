@@ -1,6 +1,6 @@
 # Desenvolvimento local no Windows
 
-Na raiz do **TCC-2026**, abra `INICIAR_LOCAL.cmd`. Os inicializadores remotos continuam independentes.
+Na raiz do **TCC-2026**, abra `INICIAR_LOCAL.cmd`.
 
 Requer Python 3.12 (versao de referencia dos requisitos) ou 3.13 e Node.js/npm no PATH. O script prefere `py -3.12`, depois `python` e `py -3.13`. Nao instala Python/Node automaticamente. No Python 3.13, a instalacao, `pip check` e os imports precisam passar antes de iniciar os servicos.
 
@@ -10,11 +10,11 @@ Na primeira execucao, instala os requisitos separados em `backend/.venv-correcao
 
 | Servico | Endereco | Verificacao de prontidao |
 | --- | --- | --- |
-| Frontend | http://localhost:3004/corretor/ | HTTP 200 |
+| Frontend | http://localhost:3004/ | HTTP 200 |
 | API | http://localhost:3005/api/v1 | GET `/api/v1/provas/`: HTTP 200 ou 401 |
 | Leitor | http://127.0.0.1:5000 | GET `/health`: HTTP 200 |
 
-As variaveis `PORTA=3005`, `VUE_APP_API_BASE_URL=http://localhost:3005/api/v1`, `CORRECAO_URL=http://127.0.0.1:5000` e `TRUSTED_PROXY_HOPS=0` valem somente para os processos filhos. O leitor usa Flask CLI para ficar restrito a `127.0.0.1`, sem alterar seu `app.py`. O frontend usa `npm run serve`. Gunicorn, PM2 e configuracoes remotas nao participam.
+As variaveis `PORTA=3005`, `VUE_APP_API_BASE_URL=/api/v1` (o servidor do Vue repassa `/api` para a porta 3005), `CORRECAO_URL=http://127.0.0.1:5000` e `TRUSTED_PROXY_HOPS=0` valem somente para os processos filhos. O leitor usa Flask CLI para ficar restrito a `127.0.0.1`, sem alterar seu `app.py`. O frontend usa `npm run serve`. Nao ha nginx, Gunicorn nem PM2: o projeto roda somente nos servidores de desenvolvimento do Flask e do Vue.
 
 O navegador abre somente quando os tres servicos estiverem atendendo. A janela permanece como controle: **Ctrl+C encerra os processos desta execucao e seus descendentes**, incluindo os filhos de npm. Se um servico encerrar ou nao ficar pronto no prazo, os demais tambem sao encerrados e o erro indica os logs. Uma porta ocupada impede a inicializacao; o script nao encerra seu ocupante.
 

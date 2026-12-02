@@ -1,6 +1,6 @@
 import { notificarExpiracao, obterToken } from "./sessao";
 
-const baseUrl = (process.env.VUE_APP_API_BASE_URL || "/corretor/api/v1").replace(/\/$/, "");
+const baseUrl = (process.env.VUE_APP_API_BASE_URL || "/api/v1").replace(/\/$/, "");
 const ROTAS_PUBLICAS = ["/usuarios/login"];
 
 export class ApiError extends Error {

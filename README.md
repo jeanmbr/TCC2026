@@ -79,12 +79,15 @@ O projeto segue o padrão MVC e a API REST
 
 ## Instalação
 
-- **Usar o sistema (Windows):** duplo clique em `INICIAR.cmd`.
-- **Instalar ou atualizar no servidor, a partir do Windows:** `INICIAR_PM2.cmd`.
-- **Abrir o servidor no MobaXterm:** `ABRIR_MOBAXTERM.cmd`. Trocar os dados de acesso: `CONFIGURAR_SERVIDOR.cmd`.
-- **Direto no servidor Linux:** `chmod +x instalar-tcc.sh && ./instalar-tcc.sh`.
+O projeto roda apenas nos servidores de desenvolvimento do Flask e do Vue (sem nginx, Gunicorn ou PM2).
 
-O passo a passo está no Manual de Instalação. Testes dos instaladores: `scripts/test_*`.
+- **Windows:** duplo clique em `INICIAR_LOCAL.cmd` (instala dependências e sobe os três serviços). Detalhes em `docs/INICIAR_LOCAL.md`.
+- **Manual:**
+  1. Leitor de cartões: `cd backend/sistema-correcao && pip install -r requirements.txt && python app.py` (porta 5000)
+  2. API: `cd backend && cp .env.example .env` (preencha `URI_BD`/`NOME_BD`), `pip install -r requirements.txt && python app.py` (porta 3005)
+  3. Frontend: `cd frontend && npm install && npm run serve` e abra http://localhost:3004/
+
+O servidor do Vue repassa as chamadas `/api` para a API Flask na porta 3005.
 
 ---
 

@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# Atalho: chama o instalador a partir da pasta do projeto.
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && exec bash instalar-tcc.sh "$@"

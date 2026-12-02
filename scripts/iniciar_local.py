@@ -22,7 +22,7 @@ BACKEND = ROOT / 'backend'
 FRONTEND = ROOT / 'frontend'
 LOCAL_ENV = {
     'PORTA': '3005',
-    'VUE_APP_API_BASE_URL': 'http://localhost:3005/api/v1',
+    'VUE_APP_API_BASE_URL': '/api/v1',
     'CORRECAO_URL': 'http://127.0.0.1:5000',
     'TRUSTED_PROXY_HOPS': '0',
     'PYTHONUTF8': '1',
@@ -307,12 +307,12 @@ def main():
         services = {
             'leitor': (reader, 'http://127.0.0.1:5000/health', {200}),
             'api': (api, 'http://localhost:3005/api/v1/provas/', {200, 401}),
-            'frontend': (frontend, 'http://localhost:3004/corretor/', {200}),
+            'frontend': (frontend, 'http://localhost:3004/', {200}),
         }
         wait_ready(services, args.tempo_limite)
         print('\nOs tres servicos estao atendendo. Controle ativo; pressione Ctrl+C para encerrar.', flush=True)
         if not args.sem_navegador:
-            webbrowser.open('http://localhost:3004/corretor/')
+            webbrowser.open('http://localhost:3004/')
         while True:
             for name, (process, _, _) in services.items():
                 if process.poll() is not None:

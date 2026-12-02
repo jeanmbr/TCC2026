@@ -1,2 +1,0 @@
-Em producao o nginx entrega os arquivos de /var/www/corretor (nao ha servidor do Vue).
-Para instalar ou atualizar no servidor: bash instalar-tcc.sh (na raiz do projeto).

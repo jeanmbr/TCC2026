@@ -221,16 +221,6 @@ PORT=8080 DEBUG=False python app.py
 
 ## Produção
 
-### Usando Gunicorn
-
-```bash
-pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
-```
-
-**Parâmetros:**
-- `-w 4`: 4 worker processes
-- `-b 0.0.0.0:5000`: bind em interface 0.0.0.0 porta 5000
 
 ### Usando Waitress
 
@@ -484,7 +474,6 @@ def processar_paralelo(lista_bytes, num_workers=4):
 | Testar conectividade | `curl http://localhost:5000/health` |
 | Testar processamento | `curl -X POST -F "imagem=@gabarito.png" http://localhost:5000/processar` |
 | Rodar testes | `python teste.py` |
-| Iniciar em produção | `gunicorn -w 4 app:app` |
 | Ver logs | `tail -f app.log` |
 | Parar servidor | `CTRL+C` |
 

@@ -50,6 +50,19 @@ from api.services.correcao_service import Correcao_service
 from api.DAOs.lote_correcao_dao import Lote_correcao_dao
 
 import traceback
+import logging
+from logging.handlers import RotatingFileHandler
+
+# Erros da API vão para <raiz do projeto>/logs/api-erros.log (ignorado pelo Git).
+PASTA_LOGS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "logs"))
+os.makedirs(PASTA_LOGS, exist_ok=True)
+logger_erros = logging.getLogger("corretor_api.erros")
+if not logger_erros.handlers:
+    _handler = RotatingFileHandler(os.path.join(PASTA_LOGS, "api-erros.log"),
+                                   maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8")
+    _handler.setFormatter(logging.Formatter("[%(asctime)s] [%(levelname)s] %(message)s", "%Y-%m-%d %H:%M:%S"))
+    logger_erros.addHandler(_handler)
+    logger_erros.setLevel(logging.ERROR)
 
 MENSAGENS_HTTP = {
     400: "Requisição inválida: os dados enviados não puderam ser lidos.",
@@ -305,6 +318,7 @@ class Servidor:
             stack_str = ''.join(traceback.format_exception(type(error), error, error.__traceback__))
             print(" Server.error_middleware()")
             print(stack_str)
+            logger_erros.error("%s %s\n%s", request.method, request.path, stack_str)
             resposta = {
                 "sucesso": False,
                 "mensagem": "Ocorreu um erro interno no servidor",
@@ -315,8 +329,7 @@ class Servidor:
         
     def get_app(self):
             """
-            Retorna a aplicação Flask para utilização por servidores WSGI,
-            como Gunicorn.
+            Retorna a aplicação Flask para utilização por testes (ex.: app.test_client()).
             """
             return self.__app
 

@@ -225,7 +225,7 @@ export default {
       isProfessor: authStore.isProfessor,
       isProcessoPedagogico: authStore.isProcessoPedagogico,
       logout,
-      // Arquivos de public/ ficam na raiz do publicPath (/corretor/), não em /public/.
+      // Arquivos de public/ ficam na raiz do publicPath (/), não em /public/.
       logoUrl: `${process.env.BASE_URL || "/"}logo_univap.ico?v=2`,
     };
   },

@@ -13,4 +13,3 @@ PyJWT==2.10.1
 xlrd==2.0.2
 odfpy==1.4.1
 # Servidor de produção (Linux)
-gunicorn==23.0.0; sys_platform != "win32"

@@ -1,3 +1,6 @@
 servidor.conf
-/logs/local/
 /scripts/__pycache__/
+
+# Logs de erro dos servidores: a pasta vai pro Git, os arquivos nao.
+/logs/*
+!/logs/.gitkeep

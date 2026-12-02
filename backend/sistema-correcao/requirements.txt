@@ -13,5 +13,3 @@ opencv-python==5.0.0.93
 requests==2.34.2
 urllib3==2.8.0
 Werkzeug==3.1.8
-# Servidor de producao (Linux)
-gunicorn==23.0.0; sys_platform != "win32"
